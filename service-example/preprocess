@@ -32,8 +32,7 @@ The preprocess script will be run with the following JSON content written to std
 The preprocess script can modify the content and write it back to *stdin* in the same JSON format
 The modified content will be used as the new service/team configuration
 
-The result is cached until the `preprocess_interval` in `config.yaml` is reached
-or if the ticker is configured and triggered
+The result is cached until the ticker is triggered
 """
 
 content = json.load(sys.stdin)
