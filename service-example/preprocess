@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+import sys
+import json
+
+"""Optional preprocess script will be run for each service before the exploits are run
+
+IMPORTANT: This script will be run on the host environment, 
+and therefore should only contain code that processes data and
+never code that runs unsafe exploits or commands.
+
+The preprocess script will be run with the following JSON content written to stdin:
+```json
+{
+    "service": { # service configuration from services.yaml
+        "name": "service-example",  # name of the service
+        "port": 1234,               # port of the service
+        ... extra key-value pairs, if any
+    },
+    "teams": { # list of teams from teams.yaml
+        "team1": {
+            "host": "10.10.1.1",    # host of the team
+        },
+        "team2": {
+            "host": "10.10.2.1",
+            ... extra key-value pairs, if any
+        },
+        ... all other teams
+    },
+}
+```
+
+The preprocess script can modify the content and write it back to *stdin* in the same JSON format
+The modified content will be used as the new service/team configuration
+
+The result is cached until the `preprocess_interval` in `config.yaml` is reached
+or if the ticker is configured and triggered
+"""
+
+content = json.load(sys.stdin)
+json.dump(content, open(0, 'w', closefd=False))

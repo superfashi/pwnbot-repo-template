@@ -1,0 +1,40 @@
+# Flag regex, list of regex to match flag from exploit output
+flag_regex:
+  - (?i)^flag:\s+(.+)$
+
+# Default value of maximum time allowed for exploit run
+default_timeout: 15s
+
+# Default value of number of retries when exploit is unsuccessful
+default_retries: 0
+
+# Default value of minimum time for exploits to cooldown.
+# In effect when an exploit is successful or
+# unsuccessful after the number of retries.
+# Note that if the exploit is rejected by connection limit,
+# It will reenter the scheduler immediately
+default_cooldown: 1m
+
+# Default value of whether to obfuscate traffic or not.
+# Note that this is a global setting which is seperate from the obfuscation rules.
+# Also, if this is set to true, user connection will be obfuscated as well.
+default_obfuscate_traffic: false
+
+# Maximum time allowed for docker build
+# However, failed docker build will retry indefinitely
+docker_build_timeout: 5m
+
+# Maximum number of concurrent docker builds
+# This is the maximum number of docker builds that can run at the same time
+docker_build_concurrency: 8
+
+# If a docker build fails, it will retry after this interval
+docker_retry_interval: 5s
+
+# Maximum number of concurrent connections to all services
+connection_concurrency: 50
+
+# Maximum number of concurrent connections from user to services
+# This makes sure that user connections do not overwhelm exploit thrower
+# Should be less than or equal to connection_concurrency
+user_connection_concurrency: 15

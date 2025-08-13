@@ -1,0 +1,10 @@
+service-example:
+  # Primary port of the service. Required, int.
+  port: 1337
+  # Whether the service is disabled. Optional, bool, default: false.
+  disabled: true
+  # Any extra fields can be added to each service
+  # These fields will be passed to the exploit as environment variables
+  # (capitalized and prefixed with `PWNLIB_`)
+  # They can also be modified by the preprocess script.
+  extra_key: 1.2.3.4

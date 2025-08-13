@@ -1,0 +1,13 @@
+team1:
+  # host field is required for each team
+  host: 10.10.1.1
+team2:
+  host: 10.10.2.1
+team3:
+  host: 10.10.3.1
+  # Any extra fields can be added to each team
+  # These fields will be passed to the exploit as environment variables
+  # (capitalized and prefixed with `PWNLIB_`)
+  # They can also be modified by the preprocess script.
+  # If team's extra field conflicts with service's extra field, the team's extra field will take precedence.
+  gonna_win: true

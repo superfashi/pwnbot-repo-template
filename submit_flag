@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -e
+
+# Flag is given in the first argument.
+# If the executable exits without any error,
+# it is seen as a successful submission.
+
+curl -H "Content-Type: application/json" -d '{"flag": "'"$1"'"}' https://example.com/submit_flag

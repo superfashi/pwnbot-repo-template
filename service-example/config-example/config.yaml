@@ -1,0 +1,37 @@
+# Concurrent connections used by this exploit.
+# Should never be smaller than the actual number of concurrent connections.
+
+# concurrent_connections: 1
+
+# Maximum time allowed for one exploit run per team
+# Overrides default_timeout from global config.yaml if present
+# timeout: 30s
+
+# Number of retries when exploit is unsuccessful
+# Overrides default_retries from global config.yaml if present
+# retries: 0
+
+# Minimum time for exploit to cooldown.
+# In effect when an exploit is successful or
+# unsuccessful after the number of retries.
+# Overrides default_cooldown from global config.yaml if present.
+# Note that if the exploit is rejected by connection limit,
+# It will reenter the scheduler immediately
+# cooldown: 1m
+
+# If true, the exploit's traffic will be obfuscated
+# Overrides default_obfuscate_traffic from global config.yaml if present
+# obfuscate_traffic: true
+
+# Only these teams will be hit by this exploit
+# If only_teams is present but empty, it is equivalent to disabling the exploit
+# only_teams:
+#   - team1
+#   - team2
+
+# Only these teams will be not be hit by this exploit
+# skip_teams:
+#   - team3
+#   - team4
+
+# Note: The teams hit by this exploit will be (only_teams or all_teams) - skip_teams
